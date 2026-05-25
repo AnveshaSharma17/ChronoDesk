@@ -1,0 +1,462 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[x-cloak] { display: none !important; }
+
+/* ── Sidebar glowing orb blobs ─────────────────────────────────── */
+@keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%       { transform: translate(12px, -20px) scale(1.08); }
+    66%       { transform: translate(-10px, 10px) scale(0.95); }
+}
+
+.sidebar-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(60px);
+    opacity: 0.35;
+    pointer-events: none;
+    animation: orbFloat 10s ease-in-out infinite;
+}
+
+.sidebar-orb-1 {
+    width: 180px; height: 180px;
+    background: #b591ef;
+    top: -40px; left: -40px;
+    animation-delay: 0s;
+}
+
+.sidebar-orb-2 {
+    width: 140px; height: 140px;
+    background: #6c3fc7;
+    bottom: 80px; right: -30px;
+    animation-delay: -4s;
+}
+
+.sidebar-orb-3 {
+    width: 100px; height: 100px;
+    background: #4f28a0;
+    top: 55%; left: 20px;
+    animation-delay: -7s;
+}
+
+/* ── Scrollbar styling ─────────────────────────────────────────── */
+.sidebar-scroll::-webkit-scrollbar { width: 3px; }
+.sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+.sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 99px; }
+
+/* ── Mini-calendar dark theme ──────────────────────────────────── */
+.mini-cal-btn {
+    @apply py-1 rounded-lg text-sm font-medium text-white/60 hover:text-white hover:bg-white/10 transition-colors;
+}
+.mini-cal-btn.today-date {
+    background: #b591ef !important;
+    color: #fff !important;
+    font-weight: 700;
+}
+.mini-cal-btn.other-month { @apply text-white/25; }
+.mini-cal-btn.current-month { @apply text-white/75; }
+
+/* ── Category progress lines ────────────────────────────────────── */
+.cat-progress-track {
+    height: 3px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 99px;
+    flex: 1;
+}
+.cat-progress-fill {
+    height: 3px;
+    border-radius: 99px;
+}
+
+/* ── Pill view toggle ───────────────────────────────────────────── */
+.view-toggle-btn {
+    @apply px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-200;
+}
+.view-toggle-btn.active {
+    background: #262626;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+.view-toggle-btn:not(.active) {
+    @apply text-gray-500 hover:text-gray-800;
+}
+
+/* ── Search input ───────────────────────────────────────────────── */
+.search-input {
+    background: rgba(0,0,0,0.05);
+    border: none;
+    @apply rounded-xl py-2 pl-9 pr-3 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#b591ef] transition-all;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FullCalendar Custom Theme — written OUTSIDE @layer so these
+   rules always win over FC's own (unlayered) stylesheet.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Container & CSS-variable base ───────────────────────────── */
+#calendar {
+    min-height: 700px;
+    padding: 0 1rem;
+    --fc-border-color: #f1f2f5;
+    --fc-today-bg-color: transparent;
+    --fc-event-border-color: transparent;
+    --fc-page-bg-color: transparent;
+    --fc-neutral-bg-color: transparent;
+    /* Override FC button defaults — text colour is white by default! */
+    --fc-button-text-color:          #374151;
+    --fc-button-bg-color:            #f0f0f3;
+    --fc-button-border-color:        transparent;
+    --fc-button-hover-bg-color:      #e2e4e9;
+    --fc-button-hover-border-color:  transparent;
+    --fc-button-active-bg-color:     #b591ef;
+    --fc-button-active-border-color: transparent;
+}
+
+#calendar .fc {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.875rem;
+}
+
+/* ── Toolbar Layout ───────────────────────────────────────────── */
+#calendar .fc .fc-toolbar {
+    padding: 1.5rem 0 2.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#calendar .fc .fc-toolbar-title {
+    font-size: 1.75rem;
+    font-weight: 500;
+    color: #262626;
+    letter-spacing: -0.02em;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   NUCLEAR BUTTON RESET — matches every selector FC uses internally
+   so nothing leaks through regardless of specificity.
+   ══════════════════════════════════════════════════════════════ */
+
+/* 1 — Base: every fc-button and fc-button-primary in all states */
+#calendar .fc .fc-button,
+#calendar .fc .fc-button:hover,
+#calendar .fc .fc-button:focus,
+#calendar .fc .fc-button:active,
+#calendar .fc .fc-button-primary,
+#calendar .fc .fc-button-primary:hover,
+#calendar .fc .fc-button-primary:focus,
+#calendar .fc .fc-button-primary:active,
+#calendar .fc .fc-button-primary:not(:disabled),
+#calendar .fc .fc-button-primary:not(:disabled):hover,
+#calendar .fc .fc-button-primary:not(:disabled):focus,
+#calendar .fc .fc-button-primary:not(:disabled):active,
+#calendar .fc .fc-button-primary:not(:disabled).fc-button-active {
+    border:       none !important;
+    outline:      none !important;
+    box-shadow:   none !important;
+    background-image: none !important;
+}
+
+/* 2 — FC's button-group inner selectors that reset border-radius */
+#calendar .fc .fc-button-group > .fc-button,
+#calendar .fc .fc-button-group > .fc-button:focus,
+#calendar .fc .fc-button-group > .fc-button:hover,
+#calendar .fc .fc-button-group > .fc-button:active,
+#calendar .fc .fc-button-group > .fc-button:not(:first-child),
+#calendar .fc .fc-button-group > .fc-button:not(:last-child),
+#calendar .fc .fc-button-group > .fc-button-primary,
+#calendar .fc .fc-button-group > .fc-button-primary:not(:disabled),
+#calendar .fc .fc-button-group > .fc-button-primary:not(:disabled):active {
+    border:        none !important;
+    outline:       none !important;
+    box-shadow:    none !important;
+    border-radius: 999px !important;   /* restore pill shape */
+    margin-left:   0 !important;       /* FC sets margin-left:-1px on inner btns */
+}
+
+/* 3 — Button group wrapper */
+#calendar .fc .fc-button-group {
+    border:     none !important;
+    box-shadow: none !important;
+}
+
+/* ─── HIDE ALL scrollbars inside FullCalendar ──────────────────── */
+#calendar .fc-scroller,
+#calendar .fc-scroller-harness {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+#calendar .fc-scroller::-webkit-scrollbar,
+#calendar .fc-scroller-harness::-webkit-scrollbar {
+    display: none !important;
+}
+
+/* ─── Hide scrollbar on the main white card ────────────────────── */
+.calendar-card-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.calendar-card-scroll::-webkit-scrollbar { display: none; }
+
+/* ══ CENTER — Month / Week / Day pill container ═════════════════ */
+#calendar .fc .fc-toolbar-chunk:nth-child(2) .fc-button-group {
+    background-color: #f0f0f3;
+    border-radius: 999px;
+    padding: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Inactive toggle buttons */
+#calendar .fc .fc-toolbar-chunk:nth-child(2) .fc-button-primary,
+#calendar .fc .fc-toolbar-chunk:nth-child(2) .fc-button-group > .fc-button-primary {
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 999px !important;
+    color: #6b7280 !important;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.45rem 1.1rem;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s;
+    margin-left: 0 !important;
+}
+#calendar .fc .fc-toolbar-chunk:nth-child(2) .fc-button-primary:hover,
+#calendar .fc .fc-toolbar-chunk:nth-child(2) .fc-button-group > .fc-button-primary:hover {
+    background-color: transparent !important;
+    color: #262626 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Active toggle — purple pill */
+#calendar .fc .fc-toolbar-chunk:nth-child(2) .fc-button-primary:not(:disabled).fc-button-active,
+#calendar .fc .fc-toolbar-chunk:nth-child(2) .fc-button-group > .fc-button-primary:not(:disabled).fc-button-active {
+    background-color: #b591ef !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 3px 12px rgba(181,145,239,0.45) !important;
+    border-radius: 999px !important;
+}
+
+
+
+/* ═══ RIGHT SECTION — prev / today / next ════════════════════════ */
+#calendar .fc .fc-toolbar-chunk:nth-child(3) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Base for all three nav buttons */
+#calendar .fc .fc-toolbar-chunk:nth-child(3) .fc-button-primary {
+    background-color: #f0f0f3 !important;
+    background-image: none !important;
+    border: none !important;
+    color: #374151 !important;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 0.5rem 1.05rem;
+    border-radius: 999px;
+    box-shadow: none !important;
+    transition: background-color 0.15s, color 0.15s;
+    cursor: pointer;
+}
+
+/* Narrower arrow buttons */
+#calendar .fc .fc-toolbar-chunk:nth-child(3) .fc-button-primary.fc-prev-button,
+#calendar .fc .fc-toolbar-chunk:nth-child(3) .fc-button-primary.fc-next-button {
+    padding: 0.45rem 0.85rem !important;
+}
+
+/* Hover for prev/next */
+#calendar .fc .fc-toolbar-chunk:nth-child(3) .fc-button-primary:not(:disabled):hover {
+    background-color: #e2e4e9 !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Today button — dark pill */
+#calendar .fc .fc-toolbar-chunk:nth-child(3) .fc-button-primary.fc-today-button {
+    background-color: #262626 !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18) !important;
+}
+#calendar .fc .fc-toolbar-chunk:nth-child(3) .fc-button-primary.fc-today-button:not(:disabled):hover {
+    background-color: #3f3f3f !important;
+    color: #ffffff !important;
+}
+#calendar .fc .fc-toolbar-chunk:nth-child(3) .fc-button-primary.fc-today-button:disabled {
+    background-color: #262626 !important;
+    color: rgba(255,255,255,0.45) !important;
+    opacity: 0.7 !important;
+    cursor: not-allowed;
+}
+
+/* ── Grid ─────────────────────────────────────────────────────── */
+#calendar .fc .fc-scrollgrid { border: none !important; }
+#calendar .fc .fc-scrollgrid td,
+#calendar .fc .fc-scrollgrid th { border-color: transparent !important; }
+
+#calendar .fc .fc-timegrid-slot-lane { border-bottom: 1px dashed #e5e7eb; }
+#calendar .fc .fc-timegrid-slot-minor { border-bottom: none; }
+#calendar .fc .fc-timegrid-col.fc-day { border-right: 1px dashed #f1f2f5; }
+#calendar .fc .fc-timegrid-col:last-child { border-right: none; }
+#calendar .fc.fc-theme-standard td,
+#calendar .fc.fc-theme-standard th { border-color: transparent; }
+
+/* ── Column Headers (Week/Day view) ───────────────────────────── */
+#calendar .fc .fc-col-header-cell {
+    padding: 0 0 1.5rem 0;
+    border: none;
+}
+
+.fc-custom-day-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 1.25rem;
+    margin: 0 0.5rem;
+    transition: background 0.2s;
+}
+.fc-custom-day-header .day-name {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #6b7280;
+    margin-bottom: 0.25rem;
+}
+.fc-custom-day-header .day-num {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #262626;
+}
+
+/* Today header — using the .is-today class we inject via JS */
+.fc-custom-day-header.is-today {
+    background: #262626;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+.fc-custom-day-header.is-today .day-name { color: rgba(255,255,255,0.7); }
+.fc-custom-day-header.is-today .day-num  { color: #ffffff; }
+
+/* Keep the CSS selector as fallback too */
+#calendar .fc .fc-day-today .fc-custom-day-header {
+    background: #262626;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+#calendar .fc .fc-day-today .fc-custom-day-header .day-name { color: rgba(255,255,255,0.7); }
+#calendar .fc .fc-day-today .fc-custom-day-header .day-num  { color: #ffffff; }
+
+
+/* Month-view header (3-letter day name) */
+.fc-custom-month-header {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #9ca3af;
+    padding: 1rem 0;
+}
+
+/* Day numbers (month grid) */
+#calendar .fc .fc-daygrid-day-number {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #262626;
+    padding: 0.5rem 0.75rem;
+}
+
+/* ── Time Labels ──────────────────────────────────────────────── */
+#calendar .fc .fc-timegrid-axis-cushion,
+#calendar .fc .fc-timegrid-slot-label-cushion {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #9ca3af;
+    padding-right: 1.5rem;
+}
+
+/* ── Events ───────────────────────────────────────────────────── */
+#calendar .fc .fc-event {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none;
+}
+#calendar .fc .fc-event-main {
+    padding: 0;
+    height: 100%;
+}
+
+.fc-custom-event-timegrid {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0.6rem 0.75rem;
+    border-radius: 1rem;
+}
+.fc-custom-event-timegrid .event-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(0,0,0,0.85);
+    line-height: 1.2;
+    margin-bottom: 0.2rem;
+}
+.fc-custom-event-timegrid .event-time {
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: rgba(0,0,0,0.6);
+}
+
+.fc-custom-event-month {
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(0,0,0,0.85);
+    margin: 1px 4px;
+}
+
+/* ── Current Time Indicator ───────────────────────────────────── */
+#calendar .fc .fc-timegrid-now-indicator-line {
+    border-color: #f43f5e;
+    border-width: 2px 0 0;
+}
+#calendar .fc .fc-timegrid-now-indicator-arrow {
+    border-color: #f43f5e;
+    border-width: 5px 0 5px 6px;
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+}
+
+/* ── Popover ──────────────────────────────────────────────────── */
+#calendar .fc .fc-popover {
+    border-radius: 1.25rem;
+    border: none;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+#calendar .fc .fc-popover-header {
+    background-color: #f8f9fa;
+    padding: 0.75rem 1rem;
+    font-size: 0.8125rem;
+    border-radius: 1.25rem 1.25rem 0 0;
+}
+
+
